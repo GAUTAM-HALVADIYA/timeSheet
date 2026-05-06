@@ -1,158 +1,206 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>timeSheet</title>
+        <link rel="stylesheet" href="./css/bootstrap.css" />
+        <script src="./js/bootstrap.js"></script>
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>timeSheet</title>
-    <link rel="stylesheet" href="./css/bootstrap.css">
-    <script src="./js/bootstrap.js"></script>
+        <script src="./jQuery.js" defer></script>
+        <link rel="stylesheet" href="./dataTables/datatables.css" />
+        <script src="./dataTables/datatables.js" defer></script>
 
-    
-    <script src="./jQuery.js" defer></script>
-    <link rel="stylesheet" href="./dataTables/datatables.css">
-    <script src="./dataTables/datatables.js" defer></script>
-    
+        <script src="./index.js" defer></script>
+    </head>
 
-    <script src="./index.js" defer></script>
-
-</head>
-
-<body class="container p-3">
-
-    <form class="row justify-content-center g-2 ">
-        <div class="col-6">
-            <div class="mb-3">
-                <label for="" class="form-label">Project</label>
-                <input type="text" class="form-control" name="" id="project" placeholder="Enter the Project" />
-                <div class="mt-3"><button id="adds" type="button" class="btn btn-success">Add</button></div>
-
-            </div>
-
-        </div>
-        <div class="col-6">
-
-            <div class="mb-3">
-                <label for="" class="form-label">Task</label>
-                <select class="form-select " name="" id="project-drop">
-                    <option value="" selected disabled>Select Project</option>
-                </select>
-            </div>
-            <input id="task" class="form-control" placeholder="Enter Task Name" type="text">
-            <div class="mt-3"><button id="taskAdd" type="button" class="btn btn-success">Add</button></div>
-
-
-        </div>
-
-        <div class="col-6">
-            <ul id="project-list" class="list-group">
-
-            </ul>
-        </div>
-        <div class="col-6">
-            <ul id="task-list" class="list-group">
-
-            </ul>
-        </div>
-
-
-    </form>
-
-    <hr>
-
-    <div class="row align-items-center">
-
-        <div class="col-4">
-
-            <div class="mb-3">
-                <label for="" class="form-label">From Date</label>
-                <input id="to" class="form-control" type="date">
-            </div>
-
-        </div>
-        <div class="col-4">
-
-            <div class="mb-3">
-                <label for="" class="form-label">To Date</label>
-                <input id="from" class="form-control" type="date">
-            </div>
-
-        </div>
-        <div class="col-2">
-
-            <div class="mt-3"><button id="apply" type="button" class="btn btn-primary">Apply</button></div>
-
-        </div>
-        <div class="col-auto">
-
-            <div class="mt-3"><button id="addLog" type="button" data-bs-toggle="modal" data-bs-target="#modalId"
-                    class="btn btn-danger">Add Log</button></div>
-
-        </div>
-
-
-
-    </div>
-
-
-    <div class="modal fade" id="modalId" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false" role="dialog"
-        aria-labelledby="modalTitleId" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-scrollable modal-dialog-centered modal-sm" role="document">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="modalTitleId">
-                        Modal title
-                    </h5>
-                    <button type="button" id="logclose" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+    <body class="container p-3">
+        <form class="row justify-content-center g-2">
+            <div class="col-6">
+                <div class="mb-3">
+                    <label for="" class="form-label">Project</label>
+                    <input
+                        type="text"
+                        class="form-control"
+                        name=""
+                        id="project"
+                        placeholder="Enter the Project"
+                    />
+                    <div class="mt-3">
+                        <button id="adds" type="button" class="btn btn-success">
+                            Add
+                        </button>
+                    </div>
                 </div>
-                <div class="modal-body">
-                    <div class="mb-3">
-                        <select class="form-select log" name="" id="logProject">
-                            <option value="" selected disabled>Select Project</option>
-                        </select>
-                    </div>
-
-                    <div class="mb-3">
-                        <select class="form-select log" name="" id="logTask">
-                            <option value="" selected disabled>Select Task</option>
-                        </select>
-                    </div>
-
-                    <div class="mb-3">
-                        <!-- <label for="" class="form-label">Enter Date</label> -->
-                        <input id="logdate" class="form-control log" type="date">
-                    </div>
-
-                    <div class="mb-3">
-                        <!-- <label for="" class="form-label">Enter Time</label> -->
-                        <input id="logtime" class="form-control log" type="text" placeholder="e.g: HH:MM">
-                    </div>
-
-
+            </div>
+            <div class="col-6">
+                <div class="mb-3">
+                    <label for="" class="form-label">Task</label>
+                    <select class="form-select" name="" id="project-drop">
+                        <option value="" selected disabled>
+                            Select Project
+                        </option>
+                    </select>
                 </div>
-                <div class="modal-footer">
-                    <button type="button" id="logclose" class="btn btn-secondary" data-bs-dismiss="modal">
-                        Close
+                <input
+                    id="task"
+                    class="form-control"
+                    placeholder="Enter Task Name"
+                    type="text"
+                />
+                <div class="mt-3">
+                    <button id="taskAdd" type="button" class="btn btn-success">
+                        Add
                     </button>
-                    <button type="button" id="logsave" class="btn btn-primary">Save</button>
+                </div>
+            </div>
+
+            <div class="col-6">
+                <ul id="project-list" class="list-group"></ul>
+            </div>
+            <div class="col-6">
+                <ul id="task-list" class="list-group"></ul>
+            </div>
+        </form>
+
+        <hr />
+
+        <div class="row align-items-center">
+            <div class="col-4">
+                <div class="mb-3">
+                    <label for="" class="form-label">From Date</label>
+                    <input id="to" class="form-control" type="date" />
+                </div>
+            </div>
+            <div class="col-4">
+                <div class="mb-3">
+                    <label for="" class="form-label">To Date</label>
+                    <input id="from" class="form-control" type="date" />
+                </div>
+            </div>
+            <div class="col-2">
+                <div class="mt-3">
+                    <button id="apply" type="button" class="btn btn-primary">
+                        Apply
+                    </button>
+                </div>
+            </div>
+            <div class="col-auto">
+                <div class="mt-3">
+                    <button
+                        id="addLog"
+                        type="button"
+                        data-bs-toggle="modal"
+                        data-bs-target="#modalId"
+                        class="btn btn-danger"
+                    >
+                        Add Log
+                    </button>
                 </div>
             </div>
         </div>
-    </div>
 
-    
-    <script>
-        const myModal = new bootstrap.Modal(
-            document.getElementById("modalId"),
-            options,
-        );
-    </script>
+        <div
+            class="modal fade"
+            id="modalId"
+            tabindex="-1"
+            data-bs-backdrop="static"
+            data-bs-keyboard="false"
+            role="dialog"
+            aria-labelledby="modalTitleId"
+            aria-hidden="true"
+        >
+            <div
+                class="modal-dialog modal-dialog-scrollable modal-dialog-centered modal-sm"
+                role="document"
+            >
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="modalTitleId">
+                            Modal title
+                        </h5>
+                        <button
+                            type="button"
+                            id=""
+                            class="btn-close logclose"
+                            data-bs-dismiss="modal"
+                            aria-label="Close"
+                        ></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="mb-3">
+                            <select
+                                class="form-select log"
+                                name=""
+                                id="logProject"
+                            >
+                                <option value="" selected disabled>
+                                    Select Project
+                                </option>
+                            </select>
+                        </div>
 
+                        <div class="mb-3">
+                            <select
+                                class="form-select log"
+                                name=""
+                                id="logTask"
+                            >
+                                <option value="" selected disabled>
+                                    Select Task
+                                </option>
+                            </select>
+                        </div>
 
+                        <div class="mb-3">
+                            <!-- <label for="" class="form-label">Enter Date</label> -->
+                            <input
+                                id="logdate"
+                                class="form-control log"
+                                type="date"
+                            />
+                        </div>
 
+                        <div class="mb-3">
+                            <!-- <label for="" class="form-label">Enter Time</label> -->
+                            <input
+                                id="logtime"
+                                class="form-control log"
+                                type="text"
+                                placeholder="e.g: HH:MM"
+                            />
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button
+                            type="button"
+                            id=""
+                            class="btn btn-secondary logclose"
+                            data-bs-dismiss="modal"
+                        >
+                            Close
+                        </button>
+                        <button
+                            type="button"
+                            id="logsave"
+                            class="btn btn-primary"
+                        >
+                            Save
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
 
+        <div id="timeSheet">
+            
+        </div>
 
-
-</body>
-
+        <script>
+            const myModal = new bootstrap.Modal(
+                document.getElementById("modalId"),
+                options,
+            );
+        </script>
+    </body>
 </html>

@@ -141,7 +141,7 @@ $("#logsave").on("click", function () {
 
     localStorage.setItem("logs", JSON.stringify(logs))
 
-    $("#logclose").click();
+    $(".logclose").click();
 });
 
 $(".modal-content").on("click", ".logclose", function () {
@@ -170,211 +170,269 @@ $("#apply").on("click", function () {
 });
 
 // printTable()
-// function printTable(){
+function printTable(from, to){
 
-//     let startDate = new Date(from); 
-//     let endDate = new Date(to);
-//     let html = ``
-
-//     html += `<table class="table table-primary">
-//             <thead>
-//                 <tr>
-//                     <th scope="col">Column 1</th>
-//                     <th scope="col">Column 2</th>`;
-
-//                     while(startDate < endDate)
-//                     {
-//                         startDate.setDate(startDate.getDate() + 1);
-//                         html += `<th scope="col">${startDate.toLocaleDateString()}</th>`
-//                     }
-
-//     html += `<th scope="col">Total</th>
-//                 </tr>
-//             </thead>
-//             <tbody>`
-            
-//             tasks.forEach(element => {
-                
-//             });
-            
-//             `<tr class="">
-//                     <td scope="row">R1C1</td>
-//                     <td>R1C2</td>
-//                     <td>R1C3</td>
-//                 </tr>
-//                 <tr class="">
-//                     <td scope="row">Item</td>
-//                     <td>Item</td>
-//                     <td>Item</td>
-//                 </tr>
-//             </tbody>
-//             <tfoot>
-//                 <tr>
-//                     <td colspan="2">TOTAL</td>
-//                 </tr>
-//             </tfoot>
-//         </table>`
-
-//     $("#timeSheet").html(html); 
-// }
-
-
-function printTable(from, to) {
-
-    let startDate = new Date(from);
+    let startDate = new Date(from); 
     let endDate = new Date(to);
+    let current = new Date(startDate)
 
-    let dates = [];
 
-    let current = new Date(startDate);
+    let days = []
 
-    while (current <= endDate) {
-
-        dates.push(
-            new Date(current).toISOString().split("T")[0]
-        );
-
+    while(current <= endDate)
+    {
+        days.push(current.toISOString().split("T")[0])
         current.setDate(current.getDate() + 1);
     }
 
-    let html = `
-    
-    <table class="table table-bordered">
-    
-        <thead>
-            <tr>
-                <th>Project</th>
-                <th>Task</th>
-    `;
+    let html = ``
 
-    dates.forEach(date => {
+    html += `<table class="table table-primary">
+            <thead>
+                <tr>
+                    <th scope="col">Projects</th>
+                    <th scope="col">Tasks</th>`;
 
-        let formatDate = new Date(date).toLocaleDateString("en-GB", {
-            day: "2-digit",
-            month: "short",
-            year: "numeric"
-        });
+                    days.forEach(element => {
+                        html += `<th scope="col">${element}</th>`
+                    });
 
-        html += `<th>${formatDate}</th>`;
-    });
-
-    html += `<th>Total</th></tr></thead><tbody>`;
-
-
-
-    // FOOTER TOTALS
-
-    let footerTotals = [];
-
-    for(let i = 0; i < dates.length; i++){
-        footerTotals[i] = 0;
-    }
+    html += `<th scope="col">Total</th>
+                </tr>
+            </thead>
+            <tbody>`
 
     let grandTotal = 0;
+    let footerTotals = []
+
+    days.forEach((element, index) => {
+        footerTotals[index] = 0
+    });
 
 
+    tasks.forEach(element => {
+                
+        html +=    `<tr class="">`
 
-    // TASK LOOP
+        projects.forEach(ele => {
+            if(ele.p_id == element.p_id)
+            {
+                 html+= `<td>${ele.name}</td>
+                <td>${element.name}</td>`
+            }
+        });
 
-    tasks.forEach(task => {
+        let rowTotal = 0
 
-        let project = projects.find(p => p.p_id == task.p_id);
+        days.forEach((day, index) => {
+            
+            let log =  logs.find(log => {
+                
+                return log.t_id == element.t_id && log.date == day
 
-        html += `
-        <tr>
-            <td>${project.name}</td>
-            <td>${task.name}</td>
-        `;
+            });
+            let totalMinutes = 0
+            if(log)
+            {
+                let time = log.time.split(":")
+             
+                totalMinutes = Number(time[0] ) * 60 + Number(time[1])
+                
+                rowTotal += totalMinutes
+            }
+            footerTotals[index] += totalMinutes
+           html+=  `<td>${log ? log.time : "00:00"}</td>`
+        });
+        grandTotal += rowTotal
+        let hour = Math.floor(rowTotal / 60)
+        let minute = Math.floor(rowTotal % 60)
+        html += `<td>${hour + ":"  + minute}</td>`
+        html+= `</tr>`
+    });
+            
+           html+=  `</tbody>
+            <tfoot class="table-secondary">
+                <tr>
+                <td colspan="2">TOTAL</td>`
 
-        let rowTotal = 0;
 
-        dates.forEach((date, index) => {
+        footerTotals.forEach(footer => {
+            console.log(footer);
+            let h = Math.floor(footer / 60)
+            let m = Math.floor(footer % 60)
 
-            let log = logs.find(l =>
-                l.t_id == task.t_id &&
-                l.date == date
-            );
-
-            let time = log ? log.time : "00:00";
-
-            html += `<td>${time}</td>`;
-
-
-
-            // TOTAL CALCULATION
-
-            let parts = time.split(":");
-
-            let mins =
-                parseInt(parts[0]) * 60 +
-                parseInt(parts[1]);
-
-            rowTotal += mins;
-
-            footerTotals[index] += mins;
+            html += `<td >${h + ":"  + m}</td>`
         });
 
 
+        let hour = Math.floor(grandTotal / 60)
+        let minute = Math.floor(grandTotal % 60)
 
-        // ROW TOTAL
+                html += `<td class="table-danger">${hour + ":"  + minute}</td>
+                </tr>
+            </tfoot>
+        </table>`
 
-        grandTotal += rowTotal;
-
-        let rh = Math.floor(rowTotal / 60)
-            .toString()
-            .padStart(2, "0");
-
-        let rm = (rowTotal % 60)
-            .toString()
-            .padStart(2, "0");
-
-        html += `<td>${rh}:${rm}</td></tr>`;
-    });
-
-
-
-    // FOOTER
-
-    html += `
-    </tbody>
-
-    <tfoot>
-        <tr class="table-dark">
-            <th colspan="2">TOTAL</th>
-    `;
-
-
-    footerTotals.forEach(total => {
-
-        let h = Math.floor(total / 60)
-            .toString()
-            .padStart(2, "0");
-
-        let m = (total % 60)
-            .toString()
-            .padStart(2, "0");
-
-        html += `<th>${h}:${m}</th>`;
-    });
-
-
-
-    let gh = Math.floor(grandTotal / 60)
-        .toString()
-        .padStart(2, "0");
-
-    let gm = (grandTotal % 60)
-        .toString()
-        .padStart(2, "0");
-
-    html += `<th>${gh}:${gm}</th>`;
-
-    html += `
-        </tr>
-    </tfoot>
-
-    </table>
-    `;
-
-    $("#timeSheet").html(html);
+    $("#timeSheet").html(html); 
 }
+
+
+// function printTable(from, to) {
+
+//     let startDate = new Date(from);
+//     let endDate = new Date(to);
+
+//     let dates = [];
+
+//     let current = new Date(startDate);
+
+//     while (current <= endDate) {
+
+//         dates.push(
+//             new Date(current).toISOString().split("T")[0]
+//         );
+
+//         current.setDate(current.getDate() + 1);
+//     }
+
+//     let html = `
+    
+//     <table class="table table-bordered">
+    
+//         <thead>
+//             <tr>
+//                 <th>Project</th>
+//                 <th>Task</th>
+//     `;
+
+//     dates.forEach(date => {
+
+//         let formatDate = new Date(date).toLocaleDateString("en-GB", {
+//             day: "2-digit",
+//             month: "short",
+//             year: "numeric"
+//         });
+
+//         html += `<th>${formatDate}</th>`;
+//     });
+
+//     html += `<th>Total</th></tr></thead><tbody>`;
+
+
+
+//     // FOOTER TOTALS
+
+//     let footerTotals = [];
+
+//     for(let i = 0; i < dates.length; i++){
+//         footerTotals[i] = 0;
+//     }
+
+//     let grandTotal = 0;
+
+
+
+//     // TASK LOOP
+
+//     tasks.forEach(task => {
+
+//         let project = projects.find(p => p.p_id == task.p_id);
+
+//         html += `
+//         <tr>
+//             <td>${project.name}</td>
+//             <td>${task.name}</td>
+//         `;
+
+//         let rowTotal = 0;
+
+//         dates.forEach((date, index) => {
+
+//             let log = logs.find(l =>
+//                 l.t_id == task.t_id &&
+//                 l.date == date
+//             );
+
+//             let time = log ? log.time : "00:00";
+
+//             html += `<td>${time}</td>`;
+
+
+
+//             // TOTAL CALCULATION
+
+//             let parts = time.split(":");
+
+//             let mins =
+//                 parseInt(parts[0]) * 60 +
+//                 parseInt(parts[1]);
+
+//             rowTotal += mins;
+
+//             footerTotals[index] += mins;
+//         });
+
+
+
+//         // ROW TOTAL
+
+//         grandTotal += rowTotal;
+
+//         let rh = Math.floor(rowTotal / 60)
+//             .toString()
+//             .padStart(2, "0");
+
+//         let rm = (rowTotal % 60)
+//             .toString()
+//             .padStart(2, "0");
+
+//         html += `<td>${rh}:${rm}</td></tr>`;
+//     });
+
+
+
+//     // FOOTER
+
+//     html += `
+//     </tbody>
+
+//     <tfoot>
+//         <tr class="table-dark">
+//             <th colspan="2">TOTAL</th>
+//     `;
+
+
+//     footerTotals.forEach(total => {
+
+//         let h = Math.floor(total / 60)
+//             .toString()
+//             .padStart(2, "0");
+
+//         let m = (total % 60)
+//             .toString()
+//             .padStart(2, "0");
+
+//         html += `<th>${h}:${m}</th>`;
+//     });
+
+
+
+//     let gh = Math.floor(grandTotal / 60)
+//         .toString()
+//         .padStart(2, "0");
+
+//     let gm = (grandTotal % 60)
+//         .toString()
+//         .padStart(2, "0");
+
+//     html += `<th>${gh}:${gm}</th>`;
+
+//     html += `
+//         </tr>
+//     </tfoot>
+
+//     </table>
+//     `;
+
+//     $("#timeSheet").html(html);
+// }
